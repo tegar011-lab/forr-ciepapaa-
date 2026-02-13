@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Website for Cipa</title>
+    <style>
+        body {
+            background-color: #ffc0cb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .cat-gif { width: 140px; margin-bottom: 15px; border-radius: 15px; }
+        h1 { color: #d63384; font-size: 1.6rem; margin: 10px 0; }
+        
+        .btn-group {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #e0e0e0; color: #333; position: relative; }
+
+        .hidden { display: none !important; }
+        
+        .gift-box {
+            background: white;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 2.5rem;
+            border: 2px dashed #ff4d6d;
+        }
+
+        .modal {
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #d63384;
+        }
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #ffccd5;
+            text-align: center;
+            outline: none;
+        }
+        .clue-box {
+            font-size: 0.8rem;
+            color: #555;
+            text-align: left;
+            background: #fff5f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .voucher-card {
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            position: relative;
+            border: 2px dashed rgba(255,255,255,0.5);
+            color: white;
+            overflow: hidden;
+        }
+        
+        .barcode {
+            width: 100px;
+            height: 30px;
+            background: repeating-linear-gradient(90deg, #333, #333 2px, transparent 2px, transparent 4px);
+            margin: 10px auto;
+            opacity: 0.8;
+        }
+
+        .pink-v { background-color: #ff85a2; } 
+        .brown-v { background-color: #795548; } 
+        .red-v { background-color: #e91e63; }
+
+        .final-box {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #ff4d6d;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+        
+        .nav-btn {
+            margin-top: 15px;
+            font-size: 0.75rem;
+            background: #f0f0f0;
+            padding: 5px 15px;
+            border-radius: 10px;
+            color: #d63384;
+            display: inline-block;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <img src="https://media.tenor.com/IC6m_v978pAAAAAj/milk-and-mocha-bear-hearts.gif" class="cat-gif">
+        <h1>Will you be my Valentine?</h1>
+        <p style="color: #ff4d6d;">Please say yes...</p>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="goToPage('page2')">Yes!</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+        <div id="statusText" style="margin-top:15px; font-weight:bold; color:#d63384;"></div>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <h1>YAAYY!! pilih hadiahnya</h1>
+        <p style="color: #d63384
